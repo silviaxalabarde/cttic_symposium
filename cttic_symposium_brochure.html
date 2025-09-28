@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTTIC AI Symposium - October 18, 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .brochure {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0891b2 50%, #10b981 100%);
+            overflow: hidden;
+        }
+        
+        .header {
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.95), rgba(8, 145, 178, 0.95));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="60" cy="15" r="1" fill="rgba(255,255,255,0.1)"/><path d="M10,50 Q30,30 50,50 T90,50" stroke="rgba(255,255,255,0.2)" stroke-width="0.5" fill="none"/><path d="M20,70 Q40,50 60,70 T100,70" stroke="rgba(255,255,255,0.15)" stroke-width="0.3" fill="none"/></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .logo-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            background: white;
+            color: #1e3a8a;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .brain-circuit {
+            width: 120px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .circuit-icon {
+            width: 60px;
+            height: 60px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="white"><circle cx="25" cy="25" r="8"/><circle cx="75" cy="25" r="8"/><circle cx="50" cy="50" r="10"/><circle cx="25" cy="75" r="8"/><circle cx="75" cy="75" r="8"/><path d="M33,25 L67,25 M42,50 L58,50 M25,33 L25,67 M75,33 L75,67 M35,35 L45,45 M65,35 L55,45 M35,65 L45,55 M65,65 L55,55" stroke="white" stroke-width="2"/></svg>') center/contain no-repeat;
+        }
+        
+        .title-section h1 {
+            font-size: 2.8em;
+            font-weight: 300;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        .event-details {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .event-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #0891b2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .info-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .speakers-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 2.2em;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #0891b2, #10b981);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .speaker-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .speaker-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3a8a, #0891b2, #10b981);
+        }
+        
+        .speaker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+        
+        .speaker-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .speaker-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e3a8a, #0891b2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        .speaker-info h4 {
+            color: #1e3a8a;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+        
+        .speaker-title {
+            color: #64748b;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+        
+        .presentation-title {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .presentation-title strong {
+            color: #1e3a8a;
+        }
+        
+        .moderator-card {
+            background: linear-gradient(135deg, #1e3a8a, #0891b2);
+            color: white;
+        }
+        
+        .moderator-card .speaker-avatar {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .moderator-card .speaker-info h4 {
+            color: white;
+        }
+        
+        .moderator-card .speaker-title {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .schedule-section {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .schedule-time {
+            background: #1e3a8a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            min-width: 120px;
+            text-align: center;
+            margin-right: 25px;
+        }
+        
+        .schedule-content {
+            flex: 1;
+        }
+        
+        .schedule-content h4 {
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+        
+        .schedule-icon {
+            font-size: 1.2em;
+            margin-left: 15px;
+        }
+        
+        .registration-section {
+            background: linear-gradient(135deg, #1e3a8a, #0891b2);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .registration-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .registration-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .registration-button {
+            background: white;
+            color: #1e3a8a;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .registration-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+            background: #f8fafc;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px;
+            }
+            
+            .logo-section {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .title-section h1 {
+                font-size: 2.2em;
+            }
+            
+            .speakers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .event-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .schedule-time {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="brochure">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">CTTIC</div>
+                <div class="brain-circuit">
+                    <div class="circuit-icon"></div>
+                </div>
+            </div>
+            
+            <div class="title-section">
+                <h1>AI & Human Expertise Symposium</h1>
+                <p class="subtitle">An exclusive event exploring the intersection of Artificial Intelligence and the human expert in translation, terminology, and interpreting.</p>
+            </div>
+        </div>
+        
+        <div class="event-details">
+            <div class="event-info">
+                <div class="info-card">
+                    <h3>📅 Date</h3>
+                    <p>Saturday, October 18, 2025</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🏨 Venue</h3>
+                    <p>Hampton Inn by Hilton<br>Calgary Airport North, AB</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🌐 Format</h3>
+                    <p>Hybrid Event<br>In-Person & Online Access</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>⏰ Time Zone</h3>
+                    <p>Mountain Daylight Time (MDT)</p>
+                </div>
+            </div>
+            
+            <div class="speakers-section">
+                <h2 class="section-title">Meet Our Esteemed Speakers</h2>
+                
+                <div class="speakers-grid">
+                    <div class="speaker-card">
+                        <div class="speaker-header">
+                            <div class="speaker-avatar">JL</div>
+                            <div class="speaker-info">
+                                <h4>Joachim Lepine</h4>
+                                <div class="speaker-title">Keynote Speaker, Bestselling author of "AI Resilient", Co-founder of LION Translation Academy</div>
+                            </div>
+                        </div>
+                        <div class="presentation-title">
+                            <strong>Presentation:</strong> The Great AI Reset
+                        </div>
+                    </div>
+                    
+                    <div class="speaker-card">
+                        <div class="speaker-header">
+                            <div class="speaker-avatar">BC</div>
+                            <div class="speaker-info">
+                                <h4>Betty Cohen</h4>
+                                <div class="speaker-title">President of OTTIAQ, experienced translator and trainer specializing in economics and finance</div>
+                            </div>
+                        </div>
+                        <div class="presentation-title">
+                            <strong>Presentation:</strong> The Future of Translation, Interpreting, and Terminology in Light of AI and the Current Economic Climate
+                        </div>
+                    </div>
+                    
+                    <div class="speaker-card">
+                        <div class="speaker-header">
+                            <div class="speaker-avatar">RS</div>
+                            <div class="speaker-info">
+                                <h4>Roula Salam</h4>
+                                <div class="speaker-title">Lecturer at the University of Alberta, Vice-President of the International Federation of Translators (FIT)</div>
+                            </div>
+                        </div>
+                        <div class="presentation-title">
+                            <strong>Presentation:</strong> Navigating a Changing Landscape: AI and the Ethics of Translation
+                        </div>
+                    </div>
+                    
+                    <div class="speaker-card">
+                        <div class="speaker-header">
+                            <div class="speaker-avatar">SX</div>
+                            <div class="speaker-info">
+                                <h4>Silvia Xalabarde</h4>
+                                <div class="speaker-title">President of STIBC, Chair of the Board of Examiners at CTTIC, Founder of Pluma Translations and Community</div>
+                            </div>
+                        </div>
+                        <div class="presentation-title">
+                            <strong>Presentation:</strong> Smart Tools, Smarter Translators
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="speakers-grid">
+                    <div class="speaker-card moderator-card">
+                        <div class="speaker-header">
+                            <div class="speaker-avatar">RP</div>
+                            <div class="speaker-info">
+                                <h4>Renato Pereira</h4>
+                                <div class="speaker-title">Moderator, CTTIC Board Member</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="schedule-section">
+                <h2 class="section-title">Symposium Schedule</h2>
+                <p style="text-align: center; margin-bottom: 30px; color: #64748b;">All times are in Mountain Daylight Time (MDT)</p>
+                
+                <div class="schedule-item">
+                    <div class="schedule-time">2:30 PM</div>
+                    <div class="schedule-content">
+                        <h4>Delegate Arrival & Registration</h4>
+                    </div>
+                    <div class="schedule-icon">📋</div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-time">3:00 PM</div>
+                    <div class="schedule-content">
+                        <h4>Networking & Coffee Reception</h4>
+                    </div>
+                    <div class="schedule-icon">☕</div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-time">3:45 PM</div>
+                    <div class="schedule-content">
+                        <h4>Opening Remarks & Message from Sponsors</h4>
+                    </div>
+                    <div class="schedule-icon">🎯</div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-time">4:00 PM</div>
+                    <div class="schedule-content">
+                        <h4>Plenary Speaker Sessions</h4>
+                        <p style="color: #64748b; margin-top: 5px;">
+                            4:00 PM - Joachim Lepine<br>
+                            4:35 PM - Betty Cohen<br>
+                            5:10 PM - Roula Salam<br>
+                            5:45 PM - Silvia Xalabarde
+                        </p>
+                    </div>
+                    <div class="schedule-icon">🎤</div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-time">6:15 PM</div>
+                    <div class="schedule-content">
+                        <h4>Interactive Panel Discussion</h4>
+                        <p style="color: #64748b; margin-top: 5px;">Dynamic Q&A with speakers and moderator Renato Pereira. Questions from both in-person and online audiences.</p>
+                    </div>
+                    <div class="schedule-icon">🤔</div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-time">6:45 PM</div>
+                    <div class="schedule-content">
+                        <h4>Closing Remarks</h4>
+                    </div>
+                    <div class="schedule-icon">🎊</div>
+                </div>
+                
+                <div class="schedule-item">
+                    <div class="schedule-time">7:00 PM</div>
+                    <div class="schedule-content">
+                        <h4>Optional Dinner</h4>
+                        <p style="color: #64748b; margin-top: 5px;">Opportunity for in-person attendees to dine and connect at the hotel restaurant (not included in event ticket).</p>
+                    </div>
+                    <div class="schedule-icon">🥂</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="registration-section">
+            <h2 style="font-size: 2.5em; margin-bottom: 20px;">Join the Conversation</h2>
+            <p style="font-size: 1.3em; margin-bottom: 30px; opacity: 0.9;">Secure your spot for this pivotal discussion on the future of our industry</p>
+            <button class="registration-button">Register Now</button>
+        </div>
+    </div>
+</body>
+</html>
