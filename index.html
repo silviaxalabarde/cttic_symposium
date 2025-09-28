@@ -362,6 +362,12 @@
                 margin-right: 0;
             }
         }
+		
+        a.unstyled {
+            color: inherit;       /* Makes the link text color the same as its parent element (e.g., black) */
+            text-decoration: none; /* Removes the underline */
+            cursor: pointer;      /* Keeps the mouse pointer as a hand to indicate interactivity */
+        }
     </style>
 </head>
 <body>
@@ -546,7 +552,7 @@
         <div class="registration-section">
             <h2 style="font-size: 2.5em; margin-bottom: 20px;">Join the Conversation</h2>
             <p style="font-size: 1.3em; margin-bottom: 30px; opacity: 0.9;">Secure your spot for this pivotal discussion on the future of our industry</p>
-            <button class="registration-button">Register Now</button>
+            <button class="registration-button"><a class=unstyled href="https://lnkd.in/dvnTtkMC">Register Now</a></button>
         </div>
     </div>
 </body>
